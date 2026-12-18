@@ -1,0 +1,1213 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1in,right=1in,top=.94in,bottom=.96in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,microtype}
+\usepackage{tikz}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Least imbalance for random digit series},pdfauthor={Yitzchak Shmalo}}
+\definecolor{navy}{HTML}{18334F}
+\definecolor{sea}{HTML}{087872}
+\definecolor{rust}{HTML}{AB4829}
+\definecolor{sky}{HTML}{D9E9F6}
+\definecolor{mist}{HTML}{EDF4F4}
+\definecolor{peach}{HTML}{FBE2D4}
+\definecolor{mint}{HTML}{C6E7E1}
+\pagestyle{myheadings}
+\markright{\normalfont\small\textsc{Yitzchak Shmalo}\hfill Least imbalance for random digit series\enspace\quad}
+\setlength\parskip{1.9pt}
+\setlength\parindent{1.1em}
+\setlength\emergencystretch{2em}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\linespread{1.025}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\qzero}{q_0}
+\newcommand{\qone}{q_1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\linksec}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\newsec}[1]{\clearpage\section{#1}}
+\newcommand{\subpage}[1]{\clearpage\subsection{#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Least imbalance for random digit series\par}
+\medskip
+{\large Yitzchak Shmalo\par}
+\smallskip
+{\small The Hebrew University of Jerusalem \quad$\cdot$\quad December 2026\par}
+{\small\itshape AI-assisted research preprint pending human review\par}
+\end{center}
+\begin{abstract}
+The average of three random variables with the Cantor distribution cannot
+be constant. Its minimum mean absolute deviation from $1/2$ is $1/45$.
+For a fair two-digit series we give an optimal coupling for odd
+orders $n$ from an explicit base below $n$ onwards. At order three
+the formula holds down to base $8/3$. We also compute the exact
+error of truncation in this range. With arbitrary digit bias $p$ and real base
+$b\ge2$, a constant sum of $n$ copies is possible for $2\le n\le b$
+exactly when $np$ is an integer. The proof conditions on the number of
+ones in the first column. It gives quantitative lower bounds even when
+the ranges of consecutive column counts touch. For general bounded
+laws we also express the least imbalance as a maximum over subadditive
+functions on the circle and give a finite linear program for lattice data.
+\end{abstract}
+\section{The problem}\label{sec:problem}
+Write $\mu$ for a bounded probability law on $\R$ with mean $m$.
+How nearly constant can we make the average of $n$ observations if we
+can choose their dependence? Define
+\begin{equation}\label{eq:cost}
+ D_n(\mu)=\min_{X_i\sim\mu}\E\left|\frac{X_1+\cdots+X_n}{n}-m\right|.
+\end{equation}
+The minimum exists by compactness of the couplings. Its vanishing is
+equivalent to \emph{complete mixability of order $n$}, abbreviated
+$n$-CM. This is one instance of the problem of minimizing a convex
+function of a sum with prescribed marginals
+\cite{ww11,ww16,wang15}. Throughout, copies may be dependent.
+
+Fix a real number $b\ge2$ and $0<p<1$. Let $B_j$ be independent
+Bernoulli variables of parameter $p$ and put
+\begin{equation}\label{eq:series}
+ X=X_{b,p}=(b-1)\sum_{j\ge1}b^{-j} B_j,\qquad
+ r=1/b,\quad c=1-r .
+\end{equation}
+The support has extrema $0$ and $1$, and $\E X=p$. For $b=3$, $p=1/2$
+this is the usual Cantor law. We write $D_n(X)$ for the value in
+\eqref{eq:cost} for its law. The recursion $X=cB_1+rT$ has $T\sim X$
+independent of $B_1$.
+
+\begin{theorem}\label{th:orders}
+For every real $b\ge2$ and every integer $2\le n\le b$, the law of
+$X_{b,p}$ is $n$-CM if and only if $np$ is an integer.
+\end{theorem}
+\noindent
+For example, at base $5$ the only nondegenerate biases that work at
+order $4$ are $1/4$, $1/2$ and $3/4$. In the sufficiency direction there
+is no restriction on the base. In each column choose $np$ of the $n$
+positions uniformly to receive a one, independently from column to column.
+
+\subpage{Sharp values and earlier work}\label{sec:map}
+For a bounded random variable $Y$ let $Q_Y$ be its increasing quantile
+function and put
+\begin{equation}\label{eq:G}
+ G_Y(t)=\int_0^t(\E Y-Q_Y(v))\dd v,\qquad 0\le t\le1.
+\end{equation}
+The choice of quantile at a jump has no effect. The two halves of the
+Cantor distribution illustrate why this integral appears. If the first
+column of three copies has two ones, the tails should be small. Within
+that column the rows that already received a one can use a different
+fraction of the lower tail than the row that received a zero.
+
+\begin{theorem}\label{th:exact}
+Let $n\ge3$ be odd, $b\ge n$ real and $X=X_{b,1/2}$. Then
+\begin{equation}\label{eq:fair}
+ D_n(X)=\frac{b-1}{2bn}-\frac{2}{b}G_X\!\left(\frac{n-1}{2n}\right).
+\end{equation}
+In particular
+\begin{equation}\label{eq:three}
+ D_3(X)=\frac{(b-1)(2b-5)}{6b(2b-1)}.
+\end{equation}
+For even $n$, $D_n(X)=0$ by coupling copies in reflected pairs.
+\end{theorem}
+
+The right side of \eqref{eq:fair} can be evaluated in finitely many
+operations. Iteration of the quantile recursion follows a rational rank
+under doubling, so that the remainder is a geometric series.
+The least deviation for the \emph{sum} of three Cantor variables from
+$3/2$ is $3D_3=1/15$.
+
+\head{Relation to earlier results.}
+For integer bases $b\ge3$, \cite[Theorems 1.1 and 3.1]{digits}
+gives the fair-digit classification for every order and sufficient
+conditions for a general bias. Its Proposition~4.1 tests which integer
+prefix counts fit the support of the remaining tail.
+Theorem~\ref{th:orders} classifies the small orders for all biases and
+includes nonintegral bases. Theorem~\ref{th:exact} computes the positive
+cost and gives an attaining coupling. The conditional law of a tail
+given the first bit of \emph{its own row} is central to both arguments.
+
+Wang \cite{wang14} gives a dual description of complete mixability.
+Puccetti and Wang \cite{pw15} study detection by a minimum variance
+criterion. We use the absolute loss in \eqref{eq:cost}, for which
+\linksec{sec:circle} gives a dual description using a fixed arc of
+the circle. Its finite version has a proof by shortest paths.
+This connects the construction to subadditive functions on groups
+\cite{bhk}, without assuming an extremality theorem for such functions.
+
+\head{Guide.}
+\linksec{sec:split} develops the conditional bound.
+\linksec{sec:classification} proves Theorem~\ref{th:orders}.
+\linksec{sec:fair} constructs the optimizer, extends the base range
+and computes the cost of projection.
+\linksec{sec:prefix} applies the argument at later digits.
+The circle formula and the finite checks can be read independently
+of the construction.
+
+\newsec{Conditioning on the first column}\label{sec:split}
+First we record two properties of the lower tail integral
+\eqref{eq:G}. It is concave, vanishes at the endpoints, and satisfies
+\begin{equation}\label{eq:gain}
+ \E[(\E Y-Y)V]\le G_Y(t)\qquad
+ (0\le V\le1,\ \E V=t).
+\end{equation}
+To see this, give weight one to outcomes below a $t$-quantile $y$,
+weight zero above $y$ and the required fractional weight at $y$.
+Call the result $V_*$. Then $(Y-y)(V-V_*)\ge0$ and the means agree.
+Writing $Y$ as a quantile of a uniform variable gives equality for
+$V_*$. If $Y$ is atomless, its quantile is strictly increasing on
+$(0,1)$, so $G_Y$ is strictly concave.
+
+\begin{lemma}\label{lem:split}
+Let $K$ be an integrable integer-valued variable, and write
+$\E K=k+\alpha$ with $k\in\Z$, $0<\alpha<1$.
+There is a function $V$ of $K$ taking values in $[0,1]$ with
+\[
+ \E V=\alpha,\qquad \cov(K,V)=\alpha(1-\alpha).
+\]
+\end{lemma}
+\begin{proof}
+Put $A=\{K\ge k+1\}$ and $t=\Prob(A)$. Both $A$ and its complement
+have positive probability. On $A$ the centered count is at least
+$1-\alpha$, and on $A^c$ its negative is at least $\alpha$. Hence
+\[
+ \cov(K,\ind_A)\ge\max\{(1-\alpha)t,\alpha(1-t)\}.
+\]
+If $t\ge\alpha$, take $W=(\alpha/t)\ind_A$. If $t<\alpha$, take
+$W=1-\frac{1-\alpha}{1-t}\ind_{A^c}$. Both choices give mean
+$\alpha$ and covariance at least $\alpha(1-\alpha)$. Interpolate
+between $W$ and the constant $\alpha$ to attain equality.
+\end{proof}
+
+Consider $X=aB+Y$ with $a>0$, $B$ Bernoulli of parameter $p$ and $Y$
+bounded and independent of $B$. Write
+\begin{equation}\label{eq:qranks}
+ \alpha=\{np\},\qquad u=\frac{\alpha(1-\alpha)}{n},\qquad
+ q_0=\alpha-\frac{u}{1-p},\qquad q_1=\alpha+\frac{u}{p}.
+\end{equation}
+Here $\{x\}=x-\lfloor x\rfloor$. Since $\alpha\le np$ and
+$1-\alpha\le n(1-p)$ when $\alpha>0$, these ranks lie in $[0,1]$.
+
+\begin{proposition}\label{prop:first}
+If $0<\alpha<1$, then
+\begin{equation}\label{eq:lb}
+ D_n(X)\ \ge\
+ 2\bigl[au-(1-p)G_Y(q_0)-pG_Y(q_1)\bigr].
+\end{equation}
+Equality holds if
+\begin{equation}\label{eq:sep}
+ a(1-\alpha)\ge n(\E Y-\operatorname{ess\,inf}Y),\qquad
+ a\alpha\ge n(\operatorname{ess\,sup}Y-\E Y).
+\end{equation}
+\end{proposition}
+
+\subpage{The two conditional ranks}\label{sec:ranks}
+\begin{proof}[Proof of Proposition~\ref{prop:first}]
+Given a coupling of the copies, sample a bit and a tail for each row
+from their conditional law given that row's value of $X$. Such kernels
+exist for real random variables. This preserves the sum and gives the
+original product law within each row. Apply a uniform random permutation
+to the rows. The joint law is now exchangeable.
+
+Put $K=\sum_i B_i$ and take $V$ from Lemma~\ref{lem:split}.
+By exchangeability, $\cov(B_i,V)=u$ for every row. Consequently
+\begin{equation}\label{eq:conditional}
+ \E(V\mid B_i=0)=q_0,\qquad \E(V\mid B_i=1)=q_1.
+\end{equation}
+Inside either event the tail still has its original law.
+Applying \eqref{eq:gain} twice gives
+\[
+ -\cov(Y_i,V)\le (1-p)G_Y(q_0)+pG_Y(q_1).
+\]
+For $S=\sum_i(X_i-\E X)$, we have $SV\le\max(S,0)$, whence
+$\E|S|/2\ge\E(SV)$. Adding the covariances and dividing by $n$
+gives \eqref{eq:lb}.
+
+For equality, draw $H$ Bernoulli of parameter $\alpha$ and let
+$K=\lfloor np\rfloor+H$. Put ones in a uniform $K$-subset of the
+rows. Now $V=H$ has the required moments. Given the first column, for
+each row $i$ draw a uniform rank on $[0,q_{B_i}]$ if $H=1$ and on
+$[q_{B_i},1]$ if $H=0$. Ignore zero-probability strata. Apply $Q_Y$
+to the ranks. By \eqref{eq:conditional}, conditional on $B_i$ the two
+intervals are chosen in proportion to their lengths. Thus $Y_i$ has the
+correct law independently of $B_i$, and the covariance inequalities
+are equalities. Under \eqref{eq:sep}, $S\ge0$ on $H=1$ and $S\le0$
+on $H=0$. This gives equality also in the positive-part bound.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=9.2cm,y=.84cm,font=\small]
+\foreach \yy/\labeltxt/\cut/\fraclab in {1.46/{B_i=1}/0.666667/{2/3},0/{B_i=0}/0.333333/{1/3}}{
+ \fill[mint] (0,\yy) rectangle (\cut,\yy+.56);
+ \fill[peach] (\cut,\yy) rectangle (1,\yy+.56);
+ \draw[navy,thin] (0,\yy) rectangle (1,\yy+.56);
+ \draw[navy] (\cut,\yy) -- (\cut,\yy+.56);
+ \node[left,navy] at (0,\yy+.28) {$\labeltxt$};
+ \node[sea] at (\cut/2,\yy+.28) {$H=1$};
+ \node[rust] at ({.5+.5*\cut},\yy+.28) {$H=0$};
+ \node[above,navy,font=\scriptsize] at (\cut,\yy+.53) {$\fraclab$};
+}
+\node[below] at (0,0) {$0$};
+\node[below] at (1,0) {$1$};
+\node[below,navy] at (.5,-.04) {Rank of the tail};
+\end{tikzpicture}
+\parbox{.92\linewidth}{\small\textbf{Figure 1.}
+For three fair rows, $H=1$ means two first-column ones. A row with
+a one then uses the bottom two thirds of the tail distribution.
+A row with a zero uses the bottom third.}
+\end{center}
+
+\head{The remaining freedom.}
+The proof requires only the indicated conditional rank law in each
+row. We can couple the ranks within a column to keep the sign of $S$
+even when \eqref{eq:sep} fails. We use this freedom at the critical base.
+
+\newsec{A sharp bound on differences of conditional means}\label{sec:classification}
+For a bounded variable define
+\[
+ L(Y)=\sup_{0<t<1}\frac{G_Y(t)}{t(1-t)}.
+\]
+It is the largest possible difference of the means on the two sides
+of a split, in the sense of a supremum. Indeed, for an event of
+probability $t$, the difference between the complementary mean and the
+mean on the event, multiplied by $t(1-t)$, is the left side of
+\eqref{eq:gain} with the indicator as $V$. A lower quantile segment
+attains the bound, allowing a randomized split of an atom.
+For $r>0$, $L(rY)=rL(Y)$.
+
+\begin{lemma}\label{lem:osc}
+For $X=X_{b,p}$ one has
+\begin{equation}\label{eq:L}
+ L(X)=\max\{p,1-p,1-r\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+As $t$ approaches zero or one, the ratio tends to $p$ or $1-p$
+respectively, since the support has endpoints zero and one.
+Splitting by the first bit gives $1-r$.
+
+Set $d=1-p$ and $G=G_X$. The first-digit branches lie in $[0,r]$ and
+$[1-r,1]$, in that order. Thus
+\begin{equation}\label{eq:recur}
+ G(t)=
+ \begin{cases}
+ cp t+rd\,G(t/d),&0\le t\le d,\\
+ cd(1-t)+rp\,G((t-d)/p),&d\le t\le1 .
+ \end{cases}
+\end{equation}
+The first identity follows by integration on the zero branch. The
+second follows by integrating back from one on the one branch.
+
+Let $M=\max\{p,d,c\}$ and $C(t)=Mt(1-t)$. Replace $G$ on the right
+of \eqref{eq:recur} by $C$. On the lower branch, subtracting the
+result from $C(t)$ gives
+\[
+ t\bigl[M(1-t)-cp-rM(1-t/d)\bigr].
+\]
+The bracket is affine with values $c(M-p)$ and $p(M-c)$ at $0$ and
+$d$. Both are nonnegative. The upper branch has the same calculation
+with $p,d$ and $t,1-t$ exchanged. The operator on the right of
+\eqref{eq:recur} preserves order and contracts the supremum norm with
+factor at most $r$. Iterating from $C$ gives $G\le C$.
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+Under the assumptions of Proposition~\ref{prop:first},
+\begin{equation}\label{eq:quadratic}
+ D_n(aB+Y)\ \ge\
+ 2\left[(a-nL(Y))u+L(Y)\frac{u^2}{p(1-p)}\right].
+\end{equation}
+In particular, if $np$ is nonintegral and $a\ge nL(Y)$, there is
+no constant-sum coupling.
+\end{corollary}
+\begin{proof}
+The weighted mean of the two ranks in \eqref{eq:qranks} is $\alpha$
+and their variance is $u^2/[p(1-p)]$. Use $G_Y(q)\le L(Y)q(1-q)$
+in \eqref{eq:lb}. The bound stays positive at $a=nL(Y)>0$.
+\end{proof}
+
+\subpage{Classification at small orders}
+\begin{proof}[Proof of Theorem~\ref{th:orders}]
+Suppose that the sum of the $n$ copies equals $np$ almost surely.
+One copy can be arbitrarily close to one with positive probability,
+and all the others are nonnegative. Thus $np\ge1$. Applying the same
+argument to the reflected copies gives $n(1-p)\ge1$. For $n\le b$
+these two inequalities imply
+\[
+ r\le \frac1n\le p\le 1-\frac1n\le 1-r.
+\]
+Lemma~\ref{lem:osc} gives $L(X)=c$. Now $X=cB+rT$ has
+$n L(rT)=nrc\le c$. If $np$ were nonintegral,
+Corollary~\ref{cor:gap} would force $D_n(X)>0$, a contradiction.
+The independent column construction after Theorem~\ref{th:orders}
+proves the converse.
+\end{proof}
+
+The last term of \eqref{eq:quadratic} matters when $n=b$. With an
+integer base, $1/b\le p\le1-1/b$ and nonintegral $bp$, we get
+\begin{equation}\label{eq:critical}
+ D_b(X)\ge
+ \frac{2(b-1)\{bp\}^2(1-\{bp\})^2}{b^4p(1-p)}.
+\end{equation}
+At $b=3$ and $p=1/2$ this gives $1/81$.
+The exact value $1/45$ uses the integral $G$ at the actual ranks
+instead of its quadratic upper bound.
+
+\begin{corollary}\label{cor:alphabet}
+Let $v_1,\ldots,v_s$ be affinely independent points in $\R^d$, and
+let $I_j$ be independent with $\Prob(I_j=i)=p_i>0$. For every real
+$b\ge2$ and integer $2\le n\le b$, the vector
+\[
+ Z=(b-1)\sum_{j\ge1}b^{-j}v_{I_j}
+\]
+admits an $n$-fold coupling with constant vector sum if and only if
+every $np_i$ is an integer.
+\end{corollary}
+\begin{proof}
+For $s=1$ this is immediate. Otherwise apply the affine barycentric
+coordinate corresponding to $v_i$. The weights in the series add to
+one. This coordinate has law $X_{b,p_i}$ and its sum across the copies
+is constant. Theorem~\ref{th:orders} gives necessity. Conversely, in
+every column take exactly $np_i$ copies of each label $i$ and permute
+all rows uniformly and independently from column to column.
+\end{proof}
+
+\head{A stability estimate.}
+If $\mu$ and $\nu$ have the same mean, coupling each row optimally to
+a new row gives
+$|D_n(\mu)-D_n(\nu)|\le W_1(\mu,\nu)$, where $W_1$ is the minimum
+mean absolute transportation cost. Indeed, the additional randomization
+can be applied by a conditional kernel to each row of an optimal
+coupling. Replacing the digits after column $j$ by their expectations
+changes $D_n$ by at most $b^{-j}\E|X-p|$.
+
+\newsec{An optimal coupling of fair rows}\label{sec:fair}
+Take $p=1/2$, $n\ge3$ odd, $b\ge n$. Use the notation
+\[
+ n=2l+1,\qquad m=l+1,\qquad q_0=l/n,\qquad q_1=m/n.
+\]
+Here $m$ counts rows. The mean of a row is $1/2$. Put $G=G_X$.
+Reflection gives $G(t)=G(1-t)$. Since $G_{rT}=rG$, the right side
+of \eqref{eq:lb} is precisely \eqref{eq:fair}.
+For $b\ge n+1$ condition \eqref{eq:sep} proves equality.
+To cover the whole range, including $b=n$, we coordinate the tails.
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+With probability $1/2$ choose the high column, containing $m$ ones
+and $l$ zeros in uniform positions. For the low column reflect every
+bit of a draw from the high construction, including the tail digits.
+In the high column we must give each tail $T_i$ a uniform \emph{rank}
+on $[0,q_1]$ in a one row, and on $[0,q_0]$ in a zero row. The
+reflection then gives its complementary interval in the low column.
+For equality the sum in the high column must be at least $n/2$, or
+equivalently
+\begin{equation}\label{eq:sign}
+ \sum_i T_i\ge\frac{n+1-b}{2}.
+\end{equation}
+We have two equally likely cases, chosen independently of the locations
+of the first-column ones.
+
+\head{Case A.}
+Choose one of the $m$ one rows uniformly. Draw its rank uniformly from
+$[1/2,q_1]$. Draw all other ranks uniformly from $[0,q_0/2]$.
+The chosen tail has value at least $1-1/b\ge1/2$, proving
+\eqref{eq:sign}.
+
+\head{Case B.}
+For a one row the desired rank is uniform on $[q_0/2,1/2]$.
+For a zero row it is uniform on $[q_0/2,q_0]$.
+We specify their dependence below. Together Cases A and B indeed
+supply the required ranks. In a one row the three successive intervals
+have probabilities
+\[
+ \frac{m-1}{2m}=\frac{q_0/2}{q_1},\qquad
+ \frac12=\frac{1/2-q_0/2}{q_1},\qquad
+ \frac{1}{2m}=\frac{q_1-1/2}{q_1}.
+\]
+In a zero row the two intervals have equal length and equal probability.
+
+In Case B every tail starts with zero. Write $T_i=U_i/b$. By
+self-similarity the ranks of $U_i$ for the original law are twice
+the ranks just described. They are uniform on $[q_0,1]$ or
+$[q_0,2q_0]$ according to the first bit of the row. The probabilities
+of lying below rank $1/2$ are respectively
+\[
+ \frac{1/2-q_0}{1-q_0}=\frac{1}{n+1},\qquad
+ \frac{1/2-q_0}{q_0}=\frac{1}{n-1}.
+\]
+\clearpage
+\noindent\textbf{The sign in Case B.}\enspace
+The probabilities of falling below $1/2$ sum over all rows to
+$m/(n+1)+l/(n-1)=1$. Choose exactly one row with these probabilities.
+Give this row a uniform rank on the portion of its interval below
+$1/2$, and all other rows uniform ranks on the portions above $1/2$.
+This realizes the prescribed ranks within Case B.
+
+The $n-1$ upper rows give $\sum_i U_i\ge(n-1)(1-1/b)$.
+For $n\ge5$ this is at least $(n-1)^2/n\ge n/2$. When $n=3$,
+the remaining rank is at least $q_0=1/3>1/4$. Its first two digits
+are therefore not both zero, and its value is at least $(1-1/b)/b$.
+Consequently
+\[
+ \sum_i U_i\ \ge\ (2+1/b)(1-1/b)\ \ge\ 14/9>3/2 .
+\]
+In either case, $b(n+1-b)\le n$ for $b\ge n$. This proves
+\eqref{eq:sign} after division by $b$.
+The two column types now realize equality in \eqref{eq:lb}, proving
+\eqref{eq:fair}.
+
+For $n=3$, symmetry and \eqref{eq:recur} give
+$G(1/3)=c/6+G(1/3)/(2b)$, so $G(1/3)=(b-1)/(3(2b-1))$.
+Substitution gives \eqref{eq:three}.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=8.4cm,y=.74cm,font=\small]
+\node[anchor=west,navy,font=\small\bfseries] at (0,3.2) {Case B, after removing the common zero};
+
+
+\fill[peach] (.333333,2.0) rectangle (.5,2.56);
+\fill[mint] (.5,2.0) rectangle (1,2.56);
+\fill[peach] (.333333,.85) rectangle (.5,1.41);
+\fill[mint] (.5,.85) rectangle (.666667,1.41);
+\draw[navy] (.333333,2) rectangle (1,2.56);
+\draw[navy] (.333333,.85) rectangle (.666667,1.41);
+\draw[dashed,navy] (.5,.38) -- (.5,2.78);
+\foreach \x/\lab in {0/0,.333333/{1/3},.5/{1/2},.666667/{2/3},1/1}{
+ \draw[navy] (\x,.33)--(\x,.46);
+ \node[below,navy,font=\scriptsize] at (\x,.34) {$\lab$};}
+\draw[thin,navy] (0,.40) -- (1,.40);
+\node[left,navy] at (0,2.28) {Each one row};
+\node[left,navy] at (0,1.13) {Zero row};
+\node[rust] at (.416667,2.28) {$1/4$};
+\node[sea] at (.75,2.28) {$3/4$};
+\node[rust] at (.416667,1.13) {$1/2$};
+\node[sea] at (.583333,1.13) {$1/2$};
+\end{tikzpicture}
+
+\parbox{.92\linewidth}{\small\textbf{Figure 2.}
+For $n=3$ the outlined intervals give the possible ranks of the
+three $U_i$. Labels give the probabilities of the two parts within
+a row. The two one rows and one zero row have lower probabilities
+$1/4+1/4+1/2=1$. A single draw assigns exactly one lower row.}
+\end{center}
+
+\head{Evaluation at other odd orders.}
+Write $t_0=q_0$ and $t_{j+1}=\{2t_j\}$. For fair digits,
+\[
+ G_X(t_0)=\frac{c}{2}\sum_{j\ge0}(2b)^{-j}\min(t_j,1-t_j).
+\]
+The orbit is periodic because $n$ is odd. At $b=n=5$ the value
+of \eqref{eq:fair} is $2/165$. At $b=n=7$ it is $981/134407$.
+
+\subpage{How far the construction extends}\label{sec:extended}
+Write $n=2l+1\ge3$. Define $b_n$ as the unique zero on $[n-1,n]$ of
+\begin{equation}\label{eq:boundary}
+ F_n(b)=(n-1)(2-1/b-1/b^2)-b(n+1-b).
+\end{equation}
+Indeed the first term increases and the term subtracted decreases
+there. The values have opposite signs at the endpoints.
+The same monotonicity holds for larger $b$.
+
+\begin{theorem}\label{th:extended}
+For fair digits and every real $b\ge b_n$, the minimum is given by
+\eqref{eq:fair} and is positive. The first three thresholds are
+approximately $2.952310$, $4.449490$ and $6.260842$.
+\end{theorem}
+\begin{proof}
+We refine the choices inside Cases A and B. To prescribe success
+probabilities $p_i$ and get at least $\lfloor\sum_i p_i\rfloor$
+successes, put consecutive half-open intervals of lengths $p_i$ on
+the line. Choose a uniform $V\in[0,1)$ and mark intervals that
+contain some $V+j$, $j\in\Z$. Each probability is correct and
+the count is a floor or a ceiling. For a threshold on a uniform
+rank, subsequently sample the rank conditionally on its assigned side.
+
+In Case A the selected tail is at least $c=1-1/b$. Each other rank
+is uniform on $[0,q_0/2]$. Assign the events that these ranks exceed
+$1/8$ by the interval procedure. Their probabilities sum to
+$(n-1)(1-1/(4q_0))=l-1/2$. At least $l-1$ tails therefore have a
+one among their first three digits, giving
+\[
+ \sum_iT_i\ge c(1+(l-1)/b^2).
+\]
+
+In Case B choose the single lower row exactly as before. Its
+$U_i$ rank is at least $q_0>1/4$, so its second digit is one.
+Of the remaining $n-1$ rows, all have first digit one in $U_i$.
+The conditional probability of a second one is $1/2$ in an
+original one row and $\max(0,1/2-1/(n-2))$ in a zero row,
+by the intervals $[1/2,1]$ and $[1/2,2q_0]$.
+For $n\ge5$ the sum is at least $l-l/(n-2)>l-1$. For $n=3$ the
+required count $l-1$ is zero. Use the procedure again. This gives
+\[
+ \sum_iT_i=b^{-1}\sum_iU_i\ge (c/b)(n-1+l/b).
+\]
+The last expression is at least $(n+1-b)/2$ by \eqref{eq:boundary}.
+The bound in Case A is strictly larger. In fact, writing $s=b-n+1$,
+$F_n(b)\ge0$ gives $s(b-2+1/b+1/b^2)\ge1+1/b$, hence $s>1/b$.
+Subtracting the two lower bounds gives $(c/b)(s-1/b)>0$.
+Thus \eqref{eq:sign} holds, strictly in Case A. The marginals are
+unchanged and the equality argument proves the claim.
+\end{proof}
+
+\subpage{Three copies down to base 8/3}\label{sec:three}
+\begin{proposition}\label{prop:three}
+For $n=3$ the exact formula \eqref{eq:three} holds for all
+real $b\ge8/3$. In particular $D_3(X_{8/3,1/2})=5/624$.
+\end{proposition}
+\begin{proof}
+Condition on the column with two ones. Put the one rows first.
+We need two ranks uniform on $[0,2/3]$ and one on $[0,1/3]$ with
+the sum of their tail values at least $(4-b)/2$. Partition the unit
+interval into successive intervals of length $1/32$, numbered from
+zero. Clip each interval at the endpoint of the appropriate rank range.
+
+Choose a tuple $(i,j,k)$ with probability $w/32$ from the following
+table, read as four groups of five tuples. Use intervals $i,j$ in
+random order for the first two ranks, and interval $k$ for the third.
+Draw uniformly within each clipped interval.
+\begin{center}
+\small\setlength{\tabcolsep}{4.7pt}
+\begin{tabular}{@{}rrrr@{\hspace{1.45em}}rrrr@{\hspace{1.45em}}rrrr@{\hspace{1.45em}}rrrr@{}}
+\toprule
+$i$&$j$&$k$&$w$&$i$&$j$&$k$&$w$&$i$&$j$&$k$&$w$&$i$&$j$&$k$&$w$\\
+\midrule
+0 & 18 & 2 & 2 & 2 & 20 & 1 & 1 & 5 & 12 & 9 & 2 & 8 & 12 & 6 & 1\\
+0 & 19 & 1 & 1 & 3 & 16 & 3 & 3 & 5 & 13 & 9 & 1 & 8 & 13 & 5 & 2\\
+1 & 17 & 4 & 2 & 4 & 17 & 4 & 1 & 6 & 15 & 8 & 3 & 9 & 14 & 7 & 3\\
+1 & 19 & 2 & 1 & 4 & 18 & 0 & 1 & 7 & 10 & 10 & 2 & 10 & 11 & 6 & 1\\
+2 & 20 & 0 & 2 & 4 & 19 & 5 & 1 & 7 & 21 & 1 & 1 & 11 & 11 & 6 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weights sum to $32$. Among the first two positions together,
+each index from $0$ to $20$ has multiplicity three and index $21$
+has multiplicity one. For the third position indices $0$ through
+$9$ have multiplicity three and index $10$ has multiplicity two.
+These are the required probabilities after division by $64$ or $32$.
+
+For each tuple, let $d_a$ be the sum of the $a$th bits in the three
+five-bit expansions, most significant first. The first five digits of
+the three tails then give the required lower bound if
+\[
+ P(b)=b^6-4b^5+2(b-1)\sum_{a=1}^5 d_a b^{5-a}\ge0.
+\]
+Indeed each tail digit beyond the fifth contributes a nonnegative
+amount. The coefficientwise minima of $P(8/3+t)$ over the twenty
+tuples, from constant coefficient to leading coefficient, are
+\[
+ \frac{238}{729},\quad\frac{6140}{81},\quad\frac{476}{3},\quad\frac{3658}{27},\quad\frac{172}{3},\quad 12,\quad 1 .
+\]
+They are all positive. These seven numbers can be checked by the
+binomial theorem or with \texttt{rank\_certificate.py}.
+Reflection supplies the column with one one. This proves equality in
+\eqref{eq:lb} as before.
+\end{proof}
+
+\subpage{Exact cost of truncation}\label{sec:truncate}
+Let $X^{(j)}$ be the conditional expectation of $X$ given its first
+$j$ bits. In other words, replace the remaining series by its mean.
+The general stability bound gives an error of order $b^{-j}$.
+For the fair law in Theorem~\ref{th:extended} the exact error decays
+faster. Figure~3 illustrates the five tail digits used when the base
+lies below $b_3$.
+
+\begin{corollary}\label{cor:project}
+For $b\ge b_n$ and odd $n\ge3$, take $j\ge4$.
+For $n=3$ and $8/3\le b<b_3$, take $j\ge6$. Then
+\begin{equation}\label{eq:trunc}
+ D_n(X^{(j)})-D_n(X)
+ =\frac{2}{b(2b)^{j-1}}G_X\!\left(\left\{2^{j-1}q_0\right\}\right)>0.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply the conditional-mean replacement in every row of the optimal
+coupling. The sign estimates in Theorem~\ref{th:extended} use only
+the first column and the first three tail digits. For $n=3$ below
+$b_3$, Proposition~\ref{prop:three} uses five tail digits. The replacement
+has a nonnegative remaining tail, so the same sign bounds hold,
+using reflection for the low column. The finite quantile is the
+average of $Q_X$ on each rank interval of length $2^{-j}$. It is
+nondecreasing, so the rank segments still give equality in the two
+conditional covariance bounds, including at split atoms. Applying
+Proposition~\ref{prop:first} with tail $X^{(j-1)}/b$ gives
+\[
+ D_n(X^{(j)})=\frac{b-1}{2bn}-\frac2b G_{X^{(j-1)}}(q_0).
+\]
+The finite integral follows \eqref{eq:recur} with one less digit
+at each iteration, terminating at the constant $X^{(0)}=1/2$.
+The difference after $j-1$ iterations is the remaining term of the
+infinite recursion, yielding \eqref{eq:trunc}. The rank is nonzero
+because $q_0=l/n$ has odd denominator $n$ in lowest terms.
+Strict concavity of $G_X$ then gives positivity.
+\end{proof}
+
+\head{A consequence for the Cantor law.}
+For $n=b=3$ the ranks cycle between $1/3$ and $2/3$ and both give
+$G_X=2/15$. Therefore the projected values start, from $j=4$, at
+\[
+ D_3(X^{(4)})=\frac{11}{486},\qquad
+ D_3(X^{(5)})=\frac{65}{2916}.
+\]
+The excess over $1/45$ drops by a factor of six at every subsequent
+digit. For general odd $n$ the multiplier $G_X$ in \eqref{eq:trunc}
+is periodic in $j$.
+
+\begin{center}
+\begin{tikzpicture}[x=8.2cm,y=.68cm,font=\small,>=stealth]
+ \foreach \y/\name/\limit/\index in {2/A/.666667/7,1/B/.666667/10,0/C/.333333/10}{
+   \fill[sky] (0,\y) rectangle (\limit,\y+.56);
+   \fill[sea] (\index/32,\y) rectangle ({min((\index+1)/32,\limit)},\y+.56);
+   \draw[navy,thin] (0,\y) rectangle (\limit,\y+.56);
+   \node[left,navy] at (0,\y+.28) {$\name$};
+ }
+ \foreach \i in {1,...,21}{
+   \draw[navy!33,very thin] (\i/32,1)--(\i/32,1.56);
+   \draw[navy!33,very thin] (\i/32,2)--(\i/32,2.56);}
+ \foreach \i in {1,...,10}{\draw[navy!33,very thin] (\i/32,0)--(\i/32,.56);}
+ \node[navy,right] at (.686,2.28) {$00111$};
+ \node[navy,right] at (.686,1.28) {$01010$};
+ \node[navy,right] at (.686,.28) {$01010$};
+ \node[navy,above] at (0,2.57) {$0$};
+ \node[navy,above] at (.666667,2.57) {$2/3$};
+ \draw[->,rust,thin] (.53,.28)--(.34,.28);
+ \node[above,rust,font=\scriptsize] at (.53,.27) {clipped};
+ \node[navy,below] at (.333333,0) {$1/3$};
+\end{tikzpicture}
+
+\parbox{.92\linewidth}{\small\textbf{Figure 3.}
+The tuple $(7,10,10)$ in Proposition~\ref{prop:three}, before any
+swap of the first two rows. Shading marks the chosen rank intervals.
+Interval $10$ has width $1/32$ in row $B$ but only $1/48$ in row $C$.
+The binary words give the first five tail digits.}
+\end{center}
+
+\newsec{Tests at later digits}\label{sec:prefix}
+Suppose in this section that $b\ge3$ is an integer. For $j\ge1$
+put
+\[
+ W_j=\sum_{h=1}^j b^{j-h}B_h,\quad
+ M_j=np\,\frac{b^j-1}{b-1},\quad \alpha_j=\{M_j\}.
+\]
+Now $W_j$ is integer-valued and $b^jX=(b-1)W_j+T$, where $T$ is
+independent of $W_j$ and has law $X$. Write $G=G_X$.
+
+\begin{proposition}\label{prop:later}
+Whenever $\alpha_j\ne0$,
+\begin{equation}\label{eq:prefix}
+ D_n(X)>
+ 2b^{-j}\left[(b-1)\frac{\alpha_j(1-\alpha_j)}{n}-G(\alpha_j)\right].
+\end{equation}
+At $j=1$ one can instead use the non-strict inequality with $G(\alpha_1)$
+replaced by $(1-p)G(q_0)+pG(q_1)$ from \eqref{eq:qranks}.
+\end{proposition}
+\begin{proof}
+Take an optimal coupling, lift to rows and symmetrize as before.
+Apply Lemma~\ref{lem:split} with $K=\sum_i W_{j,i}$.
+Then $\E V=\alpha_j$ and
+$\cov(W_{j,i},V)=\alpha_j(1-\alpha_j)/n>0$.
+Consequently $Z_i=\E(V\mid W_{j,i})$ is nonconstant.
+The tail $T_i$ has the same law conditional on any prefix value.
+The digits are nondegenerate and the level-$j$ cylinders are disjoint
+for every $j$, so each point has probability at most
+$\max(p,1-p)^j$ for all $j$. Thus $G$ is strictly concave. We get
+\[
+ -\cov(T_i,V)\le \E G(Z_i)<G(\alpha_j).
+\]
+Use the positive-part estimate of Proposition~\ref{prop:first}
+and rescale by $b^{-j}$. For $j=1$ apply \eqref{eq:lb} directly.
+\end{proof}
+
+\head{Comparison with a support bound.}
+Since $X\in[0,1]$,
+\begin{equation}\label{eq:tent}
+ 0\le G(t)\le J(t)=\min\{pt,(1-p)(1-t)\}.
+\end{equation}
+For a constant-sum coupling \eqref{eq:prefix} implies
+$(b-1)(1-\alpha_j)<np$ and $(b-1)\alpha_j<n(1-p)$.
+The support argument in \cite[Proposition~4.1]{digits} gives the
+corresponding weak inequalities.
+
+\head{A case where the first bit helps.}
+Take $b=3$, $p=3/16$ and $n=4$.
+At $j=1$ the term $(b-1)u=3/32$ lies below $G(3/4)$, but above
+the weighted conditional expression. Thus the first-bit test rules out
+a constant sum. We give rational bounds on the next page.
+
+\begin{center}
+\begin{tikzpicture}[x=2.55cm,y=.67cm,>=stealth,font=\small]
+\draw[navy] (0,0)--(3.5,0);
+\foreach \x/\lab in {0/.08,1/.09,2/.10,3/.11}{
+ \draw[navy] (\x,.08)--(\x,-.08);
+ \node[below,navy] at (\x,-.08) {$\lab$};}
+\draw[navy,dashed] (1.375,0)--(1.375,.40) (1.375,1.1)--(1.375,1.50) (1.375,2.15)--(1.375,2.52);
+\node[above,navy] at (1.375,2.50) {$3/32$};
+\draw[sea,line width=1.1pt,<-] (0,.78)--(0.8489108615451393,.78);
+\fill[sea] (0.8489108615451393,.78) circle[radius=2pt];
+\node[right,sea] at (.9,.78) {Conditional upper bound};
+\draw[rust,line width=1.1pt,->] (2.6770228947141046,1.82)--(3.5,1.82);
+\fill[rust] (2.6770228947141046,1.82) circle[radius=2pt];
+\node[left,rust] at (2.64,1.82) {Unconditional lower bound};
+\end{tikzpicture}
+
+\parbox{.92\linewidth}{\small\textbf{Figure 4.}
+For $b=3$, $p=3/16$, $n=4$, the two rational bounds below lie
+on opposite sides of $3/32$. The arrows show the direction of
+the bounds. The upper bound on the conditional expression gives
+a strict obstruction.}
+\end{center}
+\subpage{Finite certificates for the inequalities}\label{sec:scan}
+Let $F$ denote the operator on the right of \eqref{eq:recur}.
+By \eqref{eq:tent} and monotonicity,
+\[
+ F^h0\le G\le F^hJ,\qquad
+ \|F^hJ-F^h0\|_\infty\le r^h\max(p,1-p)^h p(1-p).
+\]
+One rank requires just one descending chain of $h$ intervals.
+For $p=3/16$, $b=3$ and $n=4$ the ranks are $q_0=9/13$ and $q_1=1$.
+Five iterations give
+\[
+ G(3/4)\ge\frac{13602739}{127401984}>\frac{3}{32},
+ \quad (1-p)G(q_0)+pG(q_1)\le\frac{52193}{589824}<\frac{3}{32}.
+\]
+At the next digit the fractional part returns to zero and the sequence
+repeats. Hence later tests in \eqref{eq:prefix} see the same rank.
+
+\head{Parameter grid.}
+For each integer $3\le b\le14$ take all reduced $p=a/d\le1/2$
+with $a\ge1$ and $2\le d\le18$, and all integers
+$2\le n\le\lceil b/p\rceil$. The recurrence
+$\alpha_{j+1}=\{b\alpha_j+np\}$ starts at $\alpha_0=0$.
+We stop at the first repeated residue. This covers every distinct
+rank. Assign each triple to the first applicable column below.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item \emph{Support.} A weak inequality in \cite[Proposition~4.1]{digits}
+fails at a nonzero residue.
+\item \emph{Rounding.} At every nonzero residue, $b(1-\alpha_j)\le(n-1)p$
+and $b\alpha_j\le(n-1)(1-p)$. The coupling in
+\cite[Theorem~3.1]{digits} exists.
+\item \emph{Tail.} At some nonzero residue the first term in brackets
+in \eqref{eq:prefix} exceeds $(F^5J)(\alpha_j)$.
+\item \emph{Conditional.} The first-digit inequality excludes the triple
+using $F^5J$ at both conditional ranks.
+\item \emph{Left.} None of these tests decides the triple.
+\end{enumerate}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Bases & Support & Rounding & Tail & Conditional & Left & Total\\
+\midrule
+$3$--$5$ & 1,577 & 915 & 64 & 22 & 828 & 3,406\\
+$6$--$9$ & 4,855 & 2,590 & 118 & 27 & 1,058 & 8,648\\
+$10$--$14$ & 10,578 & 5,339 & 157 & 41 & 1,301 & 17,416\\
+\midrule
+All & 17,010 & 8,844 & 339 & 90 & 3,187 & 29,470\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two integral tests add $429$ exclusions to the support test.
+The counts are for the stated tests, without separately applying
+Theorem~\ref{th:orders}. The $3{,}187$ remaining triples are undecided by this procedure.
+
+\newsec{An exact formula on the circle}\label{sec:circle}
+We now allow any probability law $\mu$ on $[0,R]$, $R>0$, and any
+target $m\in[0,R]$. Write $D_n(\mu;m)$ for \eqref{eq:cost} with
+this target. The following description makes the role of the choice
+of cost explicit.
+
+\begin{proposition}\label{prop:wasserstein}
+Let $\mathcal C_n(m)$ be the laws on $[0,R]$ that admit a coupling
+of $n$ copies summing to $nm$ almost surely. Then
+\[
+ D_n(\mu;m)=\min_{\nu\in\mathcal C_n(m)} W_1(\mu,\nu).
+\]
+\end{proposition}
+\begin{proof}
+Starting from a constant-sum coupling with common law $\nu$, transport
+each coordinate to $\mu$ with mean cost $W_1(\mu,\nu)$. The triangle
+inequality bounds the cost of the average by this same number.
+
+Conversely take an optimal tuple $(X_i)$ and let $S=\sum_i X_i$.
+If $S>nm$, multiply each coordinate by $nm/S$. If $S<nm$,
+multiply the slacks $R-X_i$ by $(nR-nm)/(nR-S)$.
+Leave a balanced tuple unchanged. Call the result $(Y_i)$.
+The changes all have the same sign,
+$\sum_iY_i=nm$ and $\sum_i|X_i-Y_i|=|S-nm|$.
+Permuting the pairs together by an independent uniform permutation
+gives identical laws $\nu$ for the new coordinates and couples each
+to $\mu$ with cost $D_n(\mu;m)$. This proves attainment as well.
+\end{proof}
+
+Write $\T=\R/\Z$ with its usual distance
+$\rho(s,t)=\min_{h\in\Z}|s-t-h|$.
+Let $\mathcal S$ consist of the nonnegative $1$-Lipschitz functions
+$\phi$ on $\T$ with $\phi(0)=0$ and
+$\phi(s+t)\le\phi(s)+\phi(t)$. Set
+\begin{equation}\label{eq:arc}
+ \theta=\frac1{2n},\qquad \delta=\frac1{8n^2R},\qquad
+ z(x)=\theta+\delta x,\qquad \beta=nz(m)\pmod1.
+\end{equation}
+
+\begin{theorem}\label{th:circle}
+For $n\ge2$,
+\begin{equation}\label{eq:circle}
+ D_n(\mu;m)=
+ \frac1\delta\max_{\phi\in\mathcal S}
+ \left(\frac{\phi(\beta)}n-\int\phi(z(x))\dd\mu(x)\right).
+\end{equation}
+\end{theorem}
+
+In particular one arc depending only on $n$ and $R$ suffices to test
+complete mixability for every law on the interval. The shift $\theta$
+separates sums of different numbers of points. The factor $\delta$
+keeps the cost of the discrepancy for exactly $n$ points unchanged,
+up to scale.
+
+\subpage{Proof by weighted paths}
+\begin{proof}[Proof of Theorem~\ref{th:circle}]
+For any $n$ points $x_i$ the two defining inequalities give
+\[
+ \phi(\beta)
+ \le \phi\Bigl(\sum_i z(x_i)\Bigr)
+       +\delta\Bigl|\sum_i x_i-nm\Bigr|
+ \le \sum_i\phi(z(x_i))+\delta\Bigl|\sum_i x_i-nm\Bigr|.
+\]
+Taking expectations proves that the right side of \eqref{eq:circle}
+is at most the left side.
+
+First take a finite support $A$. A coupling may be symmetrized, so
+its optimization is a finite linear program over probabilities of
+multisets of size $n$. The expected multiplicity of $x\in A$ must be
+$n\mu\{x\}$. Conversely these constraints give the desired marginals
+on uniformly permuting each multiset. By finite linear programming
+duality there is $f\colon A\to\R$ with
+\begin{equation}\label{eq:dual}
+ \sum_i f(x_i)\le \left|\sum_i x_i-nm\right|\quad (x_i\in A),
+ \qquad \int f\dd\mu=D_n(\mu;m).
+\end{equation}
+Here the primal objective before dividing by $n$ is the cost of the
+sum. Repeating one point in \eqref{eq:dual} gives $f(x)\le R$.
+
+Price a jump by $z(y)$ at $\delta(2R-f(y))$. Allow ordinary travel on
+the circle at unit cost. The cheapest cost of reaching $t$ from zero is
+\begin{equation}\label{eq:path}
+ \phi(t)=\inf_{k\ge0,\ y_1,\ldots,y_k\in A}
+ \left[\delta\sum_{i=1}^k(2R-f(y_i))+
+ \rho\Bigl(t,\sum_{i=1}^kz(y_i)\Bigr)\right].
+\end{equation}
+The empty path is allowed. Each cost is nonnegative and $1$-Lipschitz
+in $t$. Concatenating paths gives subadditivity, so $\phi\in\mathcal S$.
+One jump gives $\phi(z(x))\le\delta(2R-f(x))$.
+
+We claim that $\phi(\beta)\ge2nR\delta$. Each jump costs at least
+$R\delta$, so $k\ge2n$ suffices. If $0\le k<2n$ and $k\ne n$, then
+$\rho(n\theta,k\theta)\ge1/(2n)$. The last term in \eqref{eq:path}
+is at least
+\[
+ \frac1{2n}-\delta\Bigl|nm-\sum_{i=1}^k y_i\Bigr|
+ \ \ge\ \frac1{2n}-2nR\delta=2nR\delta.
+\]
+For $k=n$ this term equals $\delta|nm-\sum_i y_i|$ since
+$nR\delta<1/2$. Apply \eqref{eq:dual} to conclude. Substitution in
+\eqref{eq:circle} now proves the reverse inequality for finite support.
+
+For general $\mu$, approximate by finite laws in $W_1$ on $[0,R]$.
+The target stays fixed. Both sides are $1$-Lipschitz in $\mu$ for this
+distance, by transporting the rows on the left and by the Lipschitz
+bound on each integrand on the right. Finally $\mathcal S$ is uniformly
+bounded, equicontinuous and closed in the uniform norm. It is compact,
+so the maximum is attained.
+\end{proof}
+
+\subpage{A linear program with translated edges}\label{sec:grid}
+For a positive integer $q$, write $H_q=\{0,1/q,\ldots,(q-1)/q\}$
+in $\T$. Given $\phi\in\mathcal S$, form
+\begin{equation}\label{eq:approx}
+ \phi_q(t)=\min_{u\in H_q}\{\phi(u)+\rho(t,u)\}.
+\end{equation}
+The result is subadditive since the grid is a subgroup.
+It is $1$-Lipschitz, agrees with $\phi$ on $H_q$, and
+$0\le\phi_q-\phi\le1/q$ by choosing a nearest grid point.
+Between adjacent grid points the function is the lower envelope of
+the two unit-slope cones from the endpoints. Indeed a shortest arc
+from any other grid point must meet one of the endpoints. Thus
+functions having only slopes $1$ and $-1$ on their linear pieces
+approximate every test in \eqref{eq:circle}.
+
+\begin{corollary}\label{cor:grid}
+Suppose $R$ is a positive integer, $\mu$ is supported on
+$A\subset\{0,\ldots,R\}$ and $nm$ is an integer. Set
+\[
+ q=8n^2R,\qquad s_x=q/(2n)+x,\qquad e=q/2+nm.
+\]
+Then $D_n(\mu;m)$ is the maximum of
+\[
+ h_e/n-\sum_{x\in A}\mu\{x\}h_{s_x}
+\]
+over nonnegative labels on $\Z/q\Z$ satisfying
+\begin{equation}\label{eq:lp}
+ h_0=0,\qquad |h_{j+1}-h_j|\le1,\qquad
+ h_{j+s_x}\le h_j+h_{s_x}\quad(j\in\Z/q\Z,\ x\in A).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Every test in Theorem~\ref{th:circle} gives feasible labels
+$h_j=q\phi(j/q)$ with the stated objective.
+Conversely add directed edges from each vertex $j$ to $j\pm1$ with
+cost one and to $j+s_x$ with cost $h_{s_x}$ for each $x\in A$.
+Let $d_j$ be the shortest distance from zero. Summing the constraints
+along paths shows $d_j\ge h_j$. A direct edge gives equality at
+each $s_x$. The objective cannot decrease on replacing $h$ by $d$.
+Translation of paths gives full subadditivity of $d$, and unit edges
+give its neighbor bounds. Extend $d_j/q$ from the grid by
+\eqref{eq:approx}. This yields a test of the same value in
+Theorem~\ref{th:circle}.
+\end{proof}
+
+There are $q$ labels and $q(|A|+2)$ directed edge inequalities.
+The size depends on the lattice range, so the formulation is
+pseudo-polynomial. In particular it uses no variable indexed by a
+complete $n$-tuple. Rational support and target can first be translated
+and scaled. Dividing the cost by the scaling factor restores the original
+units.
+
+\newsec{Reproducible finite checks}\label{sec:checks}
+The program \texttt{fair\_coupling.py} checks the interval weights for
+all odd orders from $3$ to $201$. It sums the periodic quantile
+expansion with rational arithmetic. Figure~5 shows the first three
+odd orders greater than one.
+
+\begin{center}
+\begin{tikzpicture}[x=1.32cm,y=.232cm,font=\footnotesize]
+\foreach \y/\lab in {0/0,2/{.02},4/{.04},6/{.06},8/{.08},10/{.10},12/{.12}}{
+ \draw[navy!16] (0,\y) -- (7,\y);
+ \node[left,navy] at (0,\y) {$\lab$};}
+\draw[navy] (0,12.4)--(0,0)--(7,0);
+\foreach \x/\lab in {0/3,1/4,2/5,3/6,4/7,5/8,6/9,7/10}{
+ \draw[navy] (\x,0)--(\x,-.22);
+ \node[below,navy] at (\x,-.12) {$\lab$};}
+\node[navy,anchor=west] at (0,13.5) {$D_n(X_{b,1/2})$};
+\node[navy] at (3.5,-2.05) {Base $b$};
+\draw[navy,line width=1.15pt] plot coordinates {
+(0.0,2.22222) (0.1,2.60546) (0.2,2.97068) (0.3,3.31890) (0.4,3.65112) (0.5,3.96825) (0.6,4.27121) (0.7,4.56081) (0.8,4.83785) (0.9,5.10307) (1.0,5.35714) (1.1,5.60072) (1.2,5.83441) (1.3,6.05875) (1.4,6.27428) (1.5,6.48148) (1.6,6.68081) (1.7,6.87268) (1.8,7.05749) (1.9,7.23562) (2.0,7.40741) (2.1,7.57317) (2.2,7.73322) (2.3,7.88784) (2.4,8.03729) (2.5,8.18182) (2.6,8.32166) (2.7,8.45704) (2.8,8.58816) (2.9,8.71521) (3.0,8.83838) (3.1,8.95785) (3.2,9.07376) (3.3,9.18628) (3.4,9.29555) (3.5,9.40171) (3.6,9.50488) (3.7,9.60520) (3.8,9.70277) (3.9,9.79771) (4.0,9.89011) (4.1,9.98008) (4.2,10.06772) (4.3,10.15310) (4.4,10.23632) (4.5,10.31746) (4.6,10.39659) (4.7,10.47379) (4.8,10.54912) (4.9,10.62265) (5.0,10.69444) (5.1,10.76457) (5.2,10.83307) (5.3,10.90001) (5.4,10.96544) (5.5,11.02941) (5.6,11.09197) (5.7,11.15316) (5.8,11.21303) (5.9,11.27162) (6.0,11.32898) (6.1,11.38513) (6.2,11.44011) (6.3,11.49397) (6.4,11.54674) (6.5,11.59844) (6.6,11.64911) (6.7,11.69879) (6.8,11.74749) (6.9,11.79526) (7.0,11.84211)
+};
+\fill[navy] (0.0,2.22222) circle[radius=2pt];
+\node[right,navy] at (7.0,11.84211) {$n=3$};
+\draw[sea,line width=1.15pt] plot coordinates {
+(2.0,1.21212) (2.1,1.36067) (2.2,1.50444) (2.3,1.64362) (2.4,1.77844) (2.5,1.90909) (2.6,2.03575) (2.7,2.15859) (2.8,2.27778) (2.9,2.39348) (3.0,2.50583) (3.1,2.61497) (3.2,2.72103) (3.3,2.82414) (3.4,2.92442) (3.5,3.02198) (3.6,3.11692) (3.7,3.20936) (3.8,3.29937) (3.9,3.38707) (4.0,3.47253) (4.1,3.55583) (4.2,3.63706) (4.3,3.71630) (4.4,3.79360) (4.5,3.86905) (4.6,3.94270) (4.7,4.01462) (4.8,4.08487) (4.9,4.15351) (5.0,4.22059) (5.1,4.28616) (5.2,4.35027) (5.3,4.41297) (5.4,4.47430) (5.5,4.53431) (5.6,4.59305) (5.7,4.65054) (5.8,4.70683) (5.9,4.76196) (6.0,4.81596) (6.1,4.86887) (6.2,4.92071) (6.3,4.97152) (6.4,5.02133) (6.5,5.07018) (6.6,5.11807) (6.7,5.16505) (6.8,5.21114) (6.9,5.25637) (7.0,5.30075)
+};
+\fill[sea] (2.0,1.21212) circle[radius=2pt];
+\node[right,sea] at (7.0,5.30075) {$n=5$};
+\draw[rust,line width=1.15pt] plot coordinates {
+(4.0,0.72987) (4.1,0.81003) (4.2,0.88824) (4.3,0.96457) (4.4,1.03909) (4.5,1.11186) (4.6,1.18294) (4.7,1.25239) (4.8,1.32026) (4.9,1.38660) (5.0,1.45147) (5.1,1.51490) (5.2,1.57696) (5.3,1.63768) (5.4,1.69710) (5.5,1.75526) (5.6,1.81221) (5.7,1.86798) (5.8,1.92261) (5.9,1.97613) (6.0,2.02857) (6.1,2.07996) (6.2,2.13035) (6.3,2.17975) (6.4,2.22819) (6.5,2.27570) (6.6,2.32231) (6.7,2.36805) (6.8,2.41293) (6.9,2.45698) (7.0,2.50022)
+};
+\fill[rust] (4.0,0.72987) circle[radius=2pt];
+\node[right,rust] at (7.0,2.50022) {$n=7$};
+\end{tikzpicture}
+
+\parbox{.92\linewidth}{\small\textbf{Figure 5.}
+The minimum deviation in \eqref{eq:fair}, drawn only for $b\ge n$.
+The dots mark $b=n$. The curves join values
+calculated at spacing $0.1$.}
+\end{center}
+
+\head{Independent finite couplings.}
+For the projections of \S\ref{sec:truncate}, we minimized absolute
+loss over multisets of the possible values. The table gives the minimum for these finite laws. The last
+column is the value for the infinite series, computed separately.
+\begin{center}\small
+\begin{tabular}{@{}ccccrr@{}}
+\toprule
+$b$ & $n$ & $j$ & Multisets & $D_n(X^{(j)})$ & $D_n(X)$\\
+\midrule
+$3$ & $3$ & $4$ & $816$ & $11/486$ & $1/45$\\
+$13/4$ & $3$ & $4$ & $816$ & $1815/57122$ & $9/286$\\
+$4$ & $3$ & $4$ & $816$ & $55/1024$ & $3/56$\\
+$5$ & $3$ & $4$ & $816$ & $139/1875$ & $2/27$\\
+$5$ & $5$ & $3$ & $792$ & $8/625$ & $2/165$\\
+$6$ & $5$ & $3$ & $792$ & $11/432$ & $43/1716$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite law has $2^j$ atoms, hence $\binom{2^j+n-1}{n}$ multisets.
+For each of the displayed rows the optimum also agrees with
+\eqref{eq:lb} computed using the finite tail.
+The stability estimate in
+\linksec{sec:classification} controls the error.
+
+\subpage{Checks and scope}
+The program \texttt{finite\_transport.py} uses a numerical linear
+program to propose probabilities and dual prices. It reconstructs
+rational numbers, checks nonnegativity, total probability, every
+marginal and every multiset inequality, and requires exact agreement
+of the two objectives. The main digit tests cover $180$ problems and
+$75{,}384$ multisets, including biases other than $1/2$ and bases
+$5/2$ and $13/4$. Seven further tests cover $53{,}496$ multisets,
+including four direct checks of \eqref{eq:trunc}.
+
+The script \texttt{rank\_certificate.py} verifies both sets of
+multiplicities and the seven coefficient minima in
+Proposition~\ref{prop:three}. It independently evaluates each
+polynomial at seven points using the five-bit words.
+
+The same program checks the circle formula on $84$ combinations of
+a finite law, order and target, allowing repeated target values.
+It forms the paths from the dual prices, verifies $598{,}864$ directed
+edge inequalities in total, and compares the value with the certified
+multiset optimum. In $63$ cases it also solves \eqref{eq:lp} directly
+and checks the returned labels over the rationals. The program
+\texttt{digit\_bounds.py} reproduces the table in \linksec{sec:scan}.
+It compares the recursion with direct enumeration of prefix intervals
+in $1{,}224$ tests, including reflection and interval nesting.
+
+\head{Scope.}
+These finite tests check examples and calculations. The arguments
+above prove the infinite-series statements. For biased digits the
+bounds can leave both possibilities open once $n>b$. It would be
+useful to characterize when one can arrange the conditional rank
+segments from Proposition~\ref{prop:first} so that the centered sum
+has the prescribed sign. This would extend the exact formula beyond
+the separation condition and the fair case.
+
+\section*{Code and data}
+The source and the four programs are distributed with this preprint.
+They use no external data. The digit bounds and rank checks
+use the Python standard library. The finite transport tests also use
+NumPy and SciPy. The repository includes the commands and the recorded
+output. All examples can be regenerated from the parameters in the programs.
+
+\clearpage
+\section*{Open problems}
+\head{1. Where does the three-copy identity start?}
+How far below $8/3$ can the interval of validity of
+\eqref{eq:three} be extended?
+The strict coefficient margins already permit a small improvement.
+Eventually the choice of five-bit intervals can lose information.
+The expression in \eqref{eq:three} itself turns negative below $5/2$.
+
+\head{2. Can the fair upper range be characterized?}
+For odd $n$, determine the least $b$ above which the first-column
+bound is always attained. In Case B the coupling uses only a count
+of second ones in the rescaled tails. The remaining digits may lower
+the threshold $b_n$. Is the improvement of order $1/n$?
+
+\head{3. What test settles the remaining biases?}
+For integer bases and rational $p$, is there a finite decision procedure
+for $n$-CM? The periodic list of residues says which total prefix
+counts fit. It gives no rule to realize all these counts while
+preserving independence within each row.
+
+\head{4. How much does projection cost for biased digits?}
+For rational $p\ne1/2$, when does an optimal coupling stay optimal
+after the tails are replaced by their conditional means? Our argument
+uses a sign bound from a fixed number of digits. Without such a bound
+a replacement can change the sign, and the ranks of the two conditional
+segments follow different recursions.
+
+\head{5. How small can the finite circle be?}
+For integer support and rational target, determine the least grid
+size on which one can always realize the optimum in \eqref{eq:circle}.
+The prescribed arc separates paths of different lengths even for
+supports that use very few grid points. A shorter construction would
+make the finite program smaller.
+
+\section*{Affiliation}
+Einstein Institute of Mathematics and the Rachel and Selim Benin School
+of Computer Science and Engineering, The Hebrew University of Jerusalem,
+Jerusalem, Israel. The research is in partnership with Axia through the
+BRAG Research Partnership.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical
+and Scientific Foundations of Deep Learning, by Heights Labs, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19
+and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has
+a management role at Convex Nexus Capital. These entities are included
+in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex using GPT-6 developed the arguments, wrote this draft and
+the programs, and conducted the finite checks in December 2026 as part
+of the author's Math Brain project. The draft awaits human review.
+The checks do not constitute peer review or formal verification.
+The author is responsible for the claims and the decision to distribute
+the preprint.
+
+\begin{thebibliography}{9}
+\bibitem{bhk} A.~Basu, R.~Hildebrand and M.~K\"oppe,
+\href{https://doi.org/10.1007/s10288-015-0292-9}{Light on the infinite
+group relaxation I\,: foundations and taxonomy},
+\emph{4OR} \textbf{14} (2016), 1--40.
+
+\bibitem{pw15} G.~Puccetti and R.~Wang,
+\href{https://doi.org/10.1016/j.cam.2014.11.050}{Detecting complete and
+joint mixability}, \emph{J. Comput. Appl. Math.} \textbf{280} (2015),
+174--187.
+
+\bibitem{digits} Y.~Shmalo,
+\href{https://github.com/yspennstate/complete-mixability-random-digit-series/blob/a2ad5037afa375fa1f79fdece4ccf2d684ee4663/paper/paper.pdf}{Complete
+mixability of random digit series}, preprint, December 2026.
+
+\bibitem{ww11} B.~Wang and R.~Wang, The complete mixability and convex
+minimization problems with monotone marginal densities,
+\emph{J. Multivariate Anal.} \textbf{102} (2011), 1344--1360.
+
+\bibitem{ww16} B.~Wang and R.~Wang,
+\href{https://doi.org/10.1287/moor.2015.0755}{Joint mixability},
+\emph{Math. Oper. Res.} \textbf{41} (2016), 808--826.
+
+\bibitem{wang14} R.~Wang,
+\href{https://doi.org/10.1239/jap/1409932674}{Asymptotic bounds for
+the distribution of the sum of dependent random variables},
+\emph{J. Appl. Probab.} \textbf{51} (2014), 780--798.
+
+\bibitem{wang15} R.~Wang,
+\href{https://doi.org/10.1214/14-PS250}{Current open questions in
+complete mixability}, \emph{Probab. Surv.} \textbf{12} (2015), 13--32.
+\end{thebibliography}
+
+\bigskip
+\noindent\textbf{Notation and proofs}
+\medskip
+
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Notation & Meaning & Definition or proof\\
+\midrule
+$D_n$, $b,p,r,c$ & Least imbalance and digit parameters & \linksec{sec:problem}\\
+$G_Y$ & Integral of the centered lower quantile & \hyperref[eq:G]{Equation~\ref*{eq:G}}\\
+$\alpha,u,q_0,q_1$ & Residue, covariance and split ranks & \hyperref[eq:qranks]{Equation~\ref*{eq:qranks}}\\
+$L(Y)$ & Largest gap of conditional means & \linksec{sec:classification}\\
+$T_i,U_i$ & Tail and its rescaled lower branch & \linksec{sec:fair}\\
+$W_j,M_j,\alpha_j$ & Prefix, total mean and residue & \linksec{sec:prefix}\\
+$\theta,\delta,z,\beta$ & Arc coordinates and target & \linksec{sec:circle}\\
+$H_q,s_x,e$ & Finite grid and vertex indices & \linksec{sec:grid}\\
+\bottomrule
+\end{tabular*}
+\end{document}
