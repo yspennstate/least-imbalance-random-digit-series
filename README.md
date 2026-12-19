@@ -1,12 +1,8 @@
 # Least imbalance for random digit series
 
-**Yitzchak Shmalo · Second edition, 19 December 2026**
+How close can the average of three random variables with the Cantor distribution come to a constant? The answer depends on how they are coupled. The smallest possible mean absolute deviation from one half is **1/45**. Section 4 gives a coupling that attains it. The corresponding deviation for their sum is 1/15.
 
-**[Read the paper](editions/v2/imbalance.pdf)** · [LaTeX source](editions/v2/imbalance.tex) · [Recorded checks](outputs)
-
-[First edition](imbalance.pdf) · [First edition source](imbalance.tex)
-
-Take three random variables, each with the usual Cantor distribution. Their dependence can be chosen freely. How close can their average come to a constant? The minimum expected absolute deviation from one half is **1/45**, attained by the coupling in Section 4. The corresponding value for their sum is 1/15.
+**[Read the paper](editions/v2/imbalance.pdf)** · [LaTeX source](editions/v2/imbalance.tex) · [Recorded checks](outputs) · [Zenodo](https://doi.org/10.5281/zenodo.25422813)
 
 ## Results
 
@@ -15,7 +11,7 @@ Take three random variables, each with the usual Cantor distribution. Their depe
 - The exact error from replacing the unobserved tail by its mean has a periodic factor. For the Cantor example, from four retained digits onward each further digit divides the error by six.
 - For an arbitrary bounded law, the least deviation from a prescribed target equals its Wasserstein distance of order one to the laws allowing that constant average. Section 6 gives a dual formula on the circle and a finite linear program for lattice data.
 
-This is a follow-up to [Complete mixability of random digit series](https://github.com/yspennstate/complete-mixability-random-digit-series/blob/a2ad5037afa375fa1f79fdece4ccf2d684ee4663/paper/paper.pdf). The paper identifies what it uses from that preprint. Its final section lists five open problems.
+This is a follow-up to [Complete mixability of random digit series](https://github.com/yspennstate/complete-mixability-random-digit-series/blob/a2ad5037afa375fa1f79fdece4ccf2d684ee4663/paper/paper.pdf). The paper identifies what it uses from that preprint.
 
 ## Reproduce the checks
 
@@ -39,12 +35,10 @@ For the finite transport tests the numerical solver proposes a solution. The cod
 
 ## Build the PDF
 
-To build the second edition, run the commands below in `editions/v2` with a recent TeX distribution that includes Latin Modern, AMS packages, mathtools, booktabs, TikZ, microtype and hyperref.
+Run the commands below in `editions/v2` with a recent TeX distribution that includes Latin Modern, AMS packages, mathtools, booktabs, TikZ, microtype and hyperref.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error imbalance.tex
 pdflatex -no-shell-escape -halt-on-error imbalance.tex
 pdflatex -no-shell-escape -halt-on-error imbalance.tex
 ```
-
-The five figures are drawn in the source.
