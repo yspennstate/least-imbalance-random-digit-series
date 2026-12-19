@@ -1,10 +1,10 @@
 # Least imbalance for random digit series
 
-A research preprint by Yitzchak Shmalo, December 2026. Written with AI assistance.
+**Yitzchak Shmalo · Second edition, 19 December 2026**
 
 **[Read the paper](editions/v2/imbalance.pdf)** · [LaTeX source](editions/v2/imbalance.tex) · [Recorded checks](outputs)
 
-First edition: [PDF](imbalance.pdf) · [source](imbalance.tex)
+[First edition](imbalance.pdf) · [First edition source](imbalance.tex)
 
 Take three random variables, each with the usual Cantor distribution. Their dependence can be chosen freely. How close can their average come to a constant? The minimum expected absolute deviation from one half is **1/45**, attained by the coupling in Section 4. The corresponding value for their sum is 1/15.
 
@@ -39,11 +39,12 @@ For the finite transport tests the numerical solver proposes a solution. The cod
 
 ## Build the PDF
 
-Run from the directory containing the source with a recent TeX distribution that includes Latin Modern, AMS packages, mathtools, booktabs, TikZ, microtype and hyperref.
+To build the second edition, run the commands below in `editions/v2` with a recent TeX distribution that includes Latin Modern, AMS packages, mathtools, booktabs, TikZ, microtype and hyperref.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error imbalance.tex
 pdflatex -no-shell-escape -halt-on-error imbalance.tex
+pdflatex -no-shell-escape -halt-on-error imbalance.tex
 ```
 
-The five figures are drawn in the source. Funding, competing interests and the role of AI are disclosed in the preprint. No peer review is claimed.
+The five figures are drawn in the source.
