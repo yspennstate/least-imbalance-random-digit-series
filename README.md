@@ -1,8 +1,10 @@
 # Least imbalance for random digit series
 
-A research preprint by Yitzchak Shmalo, December 2026. Written with AI assistance and pending human review.
+A research preprint by Yitzchak Shmalo, December 2026. Written with AI assistance.
 
 **[Read the paper](imbalance.pdf)** · [LaTeX source](imbalance.tex) · [Recorded checks](outputs)
+
+[Second edition, 19 December 2026](editions/v2/imbalance.pdf) · [its source](editions/v2/imbalance.tex) · [about this edition](editions/v2/README.md)
 
 Take three random variables, each with the usual Cantor distribution. Their dependence can be chosen freely. How close can their average come to a constant? The minimum expected absolute deviation from one half is **1/45**, attained by the coupling in Section 4. The corresponding value for their sum is 1/15.
 

@@ -1,0 +1,482 @@
+{
+  "labels": {
+    "eq:cost": [
+      "1",
+      "1",
+      "equation.1"
+    ],
+    "eq:path": [
+      "23",
+      "15",
+      "equation.23"
+    ],
+    "nt:lm104": [
+      "1.1",
+      "2",
+      "section*.5"
+    ],
+    "nt:lm1047": [
+      "7",
+      "17",
+      "section*.72"
+    ],
+    "nt:lm116": [
+      "1.2",
+      "2",
+      "section*.6"
+    ],
+    "nt:lm120": [
+      "1.2",
+      "2",
+      "section*.7"
+    ],
+    "nt:lm161": [
+      "2",
+      "3",
+      "section*.8"
+    ],
+    "nt:lm167": [
+      "2",
+      "3",
+      "section*.9"
+    ],
+    "nt:lm175": [
+      "2.1",
+      "3",
+      "section*.10"
+    ],
+    "nt:lm183": [
+      "2",
+      "3",
+      "section*.11"
+    ],
+    "nt:lm189": [
+      "2",
+      "3",
+      "section*.12"
+    ],
+    "nt:lm195": [
+      "2",
+      "3",
+      "section*.13"
+    ],
+    "nt:lm201": [
+      "2",
+      "3",
+      "section*.14"
+    ],
+    "nt:lm210": [
+      "2.2",
+      "3",
+      "section*.15"
+    ],
+    "nt:lm219": [
+      "2.1",
+      "4",
+      "section*.16"
+    ],
+    "nt:lm225": [
+      "2.1",
+      "4",
+      "section*.17"
+    ],
+    "nt:lm230": [
+      "2.1",
+      "4",
+      "section*.18"
+    ],
+    "nt:lm235": [
+      "2.1",
+      "4",
+      "section*.19"
+    ],
+    "nt:lm239": [
+      "2.1",
+      "4",
+      "section*.20"
+    ],
+    "nt:lm279": [
+      "3",
+      "5",
+      "section*.21"
+    ],
+    "nt:lm302": [
+      "3",
+      "5",
+      "section*.22"
+    ],
+    "nt:lm314": [
+      "3",
+      "5",
+      "section*.23"
+    ],
+    "nt:lm359": [
+      "3.1",
+      "6",
+      "section*.24"
+    ],
+    "nt:lm370": [
+      "3.3",
+      "6",
+      "section*.25"
+    ],
+    "nt:lm380": [
+      "3.1",
+      "6",
+      "section*.26"
+    ],
+    "nt:lm389": [
+      "3.1",
+      "6",
+      "section*.27"
+    ],
+    "nt:lm398": [
+      "4",
+      "7",
+      "section*.28"
+    ],
+    "nt:lm409": [
+      "4",
+      "7",
+      "section*.29"
+    ],
+    "nt:lm412": [
+      "4",
+      "7",
+      "section*.30"
+    ],
+    "nt:lm423": [
+      "4",
+      "7",
+      "section*.31"
+    ],
+    "nt:lm429": [
+      "4",
+      "7",
+      "section*.32"
+    ],
+    "nt:lm442": [
+      "4",
+      "7",
+      "section*.33"
+    ],
+    "nt:lm509": [
+      "4",
+      "8",
+      "section*.34"
+    ],
+    "nt:lm517": [
+      "4.1",
+      "9",
+      "section*.35"
+    ],
+    "nt:lm531": [
+      "4.1",
+      "9",
+      "section*.36"
+    ],
+    "nt:lm560": [
+      "4.1",
+      "9",
+      "section*.37"
+    ],
+    "nt:lm579": [
+      "4.2",
+      "10",
+      "section*.38"
+    ],
+    "nt:lm603": [
+      "4.2",
+      "10",
+      "section*.39"
+    ],
+    "nt:lm609": [
+      "4.2",
+      "10",
+      "section*.40"
+    ],
+    "nt:lm622": [
+      "4.3",
+      "11",
+      "section*.41"
+    ],
+    "nt:lm625": [
+      "4.3",
+      "11",
+      "section*.42"
+    ],
+    "nt:lm647": [
+      "4.3",
+      "11",
+      "section*.43"
+    ],
+    "nt:lm651": [
+      "4.3",
+      "11",
+      "section*.44"
+    ],
+    "nt:lm671": [
+      "4.3",
+      "11",
+      "section*.45"
+    ],
+    "nt:lm70": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:lm700": [
+      "5",
+      "12",
+      "section*.46"
+    ],
+    "nt:lm706": [
+      "5",
+      "12",
+      "section*.47"
+    ],
+    "nt:lm719": [
+      "5",
+      "12",
+      "section*.48"
+    ],
+    "nt:lm724": [
+      "5",
+      "12",
+      "section*.49"
+    ],
+    "nt:lm736": [
+      "5",
+      "12",
+      "section*.50"
+    ],
+    "nt:lm76": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:lm774": [
+      "5.1",
+      "13",
+      "section*.51"
+    ],
+    "nt:lm791": [
+      "5.1",
+      "13",
+      "section*.52"
+    ],
+    "nt:lm799": [
+      "1",
+      "13",
+      "section*.53"
+    ],
+    "nt:lm801": [
+      "2",
+      "13",
+      "section*.54"
+    ],
+    "nt:lm804": [
+      "3",
+      "13",
+      "section*.55"
+    ],
+    "nt:lm806": [
+      "4",
+      "13",
+      "section*.56"
+    ],
+    "nt:lm808": [
+      "5",
+      "13",
+      "section*.57"
+    ],
+    "nt:lm82": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "nt:lm828": [
+      "6",
+      "14",
+      "section*.58"
+    ],
+    "nt:lm834": [
+      "6.1",
+      "14",
+      "section*.59"
+    ],
+    "nt:lm845": [
+      "6",
+      "14",
+      "section*.60"
+    ],
+    "nt:lm856": [
+      "6",
+      "14",
+      "section*.61"
+    ],
+    "nt:lm858": [
+      "6",
+      "14",
+      "section*.62"
+    ],
+    "nt:lm867": [
+      "6.2",
+      "14",
+      "section*.63"
+    ],
+    "nt:lm88": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "nt:lm883": [
+      "6.1",
+      "15",
+      "section*.64"
+    ],
+    "nt:lm893": [
+      "6.1",
+      "15",
+      "section*.65"
+    ],
+    "nt:lm938": [
+      "6.2",
+      "16",
+      "section*.66"
+    ],
+    "nt:lm953": [
+      "6.3",
+      "16",
+      "section*.67"
+    ],
+    "nt:lm958": [
+      "6.3",
+      "16",
+      "section*.68"
+    ],
+    "nt:lm962": [
+      "6.3",
+      "16",
+      "section*.69"
+    ],
+    "nt:lm969": [
+      "6.2",
+      "16",
+      "section*.70"
+    ],
+    "nt:lm982": [
+      "6.2",
+      "16",
+      "section*.71"
+    ],
+    "sec:checks": [
+      "7",
+      "17",
+      "section.7"
+    ],
+    "sec:circle": [
+      "6",
+      "14",
+      "section.6"
+    ],
+    "sec:classification": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:extended": [
+      "4.1",
+      "9",
+      "subsection.4.1"
+    ],
+    "sec:fair": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:grid": [
+      "6.2",
+      "16",
+      "subsection.6.2"
+    ],
+    "sec:map": [
+      "1.1",
+      "2",
+      "subsection.1.1"
+    ],
+    "sec:prefix": [
+      "5",
+      "12",
+      "section.5"
+    ],
+    "sec:problem": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:ranks": [
+      "2.1",
+      "4",
+      "subsection.2.1"
+    ],
+    "sec:scan": [
+      "5.1",
+      "13",
+      "subsection.5.1"
+    ],
+    "sec:split": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:three": [
+      "4.2",
+      "10",
+      "subsection.4.2"
+    ],
+    "sec:truncate": [
+      "4.3",
+      "11",
+      "subsection.4.3"
+    ]
+  },
+  "pdf": "71afb5b3a0c2a89821c2f55c2431b4b0cda68d5adf150c32982f82066323c837",
+  "review": {
+    "items": {
+      "70:b^2": {
+        "reason": "The reciprocal square in the definition of the boundary polynomial uses the original base parameter b.",
+        "row": 5
+      },
+      "70:b^j": {
+        "reason": "The finite geometric sum in the expression for the prefix mean uses base b raised to the prefix length.",
+        "row": 64
+      },
+      "70:n^2": {
+        "reason": "The width parameter in the arc embedding uses the square of the number of observations.",
+        "row": 2
+      },
+      "70:target-row-2@eq:cost": {
+        "reason": "The subscript of the minimum in the cost equation gives the marginal condition on each row X_i.",
+        "row": 2
+      },
+      "70:target-row-62@nt:lm671": {
+        "reason": "The diagram assigns A, B and C by the loop variable name. These appear on the left of the three grid rows in Figure 3.",
+        "row": 62
+      },
+      "70:target-row-93@eq:path": {
+        "reason": "The subscript of the infimum gives the nonnegative jump count and the allowable list of support points.",
+        "row": 93
+      },
+      "70:u^2": {
+        "reason": "The quadratic bound squares the target covariance u of the Bernoulli split.",
+        "row": 23
+      }
+    },
+    "rebound_by": "claude-1a982387: Math Brain citation, availability and declaration edits only; notation rows unchanged",
+    "rebound_from": "b0c2b82aacca7452f28a727e553fc3c9e9cf40c345f8938ef2b5f2fdb34d2f99",
+    "source": "fd298ce89408fdfcee474826548dafd32d9159c4b28ce0dc1f23d9a5e44b6395"
+  },
+  "source": "fd298ce89408fdfcee474826548dafd32d9159c4b28ce0dc1f23d9a5e44b6395",
+  "version": "1.0"
+}
